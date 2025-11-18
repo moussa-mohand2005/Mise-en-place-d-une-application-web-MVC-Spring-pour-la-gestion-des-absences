@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Séance - Gestion Absences</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-book"></i> Gestion Absences
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/eleves">Étudiants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/absences">Absences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/classes">Classes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/enseignants">Enseignants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/seances">Séances</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0 fw-bold">
+                            <i class="bi bi-clock-history me-2"></i> Détails de la Séance
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4 fw-normal text-muted">
+                                <i class="bi bi-hash me-1"></i> ID:
+                            </dt>
+                            <dd class="col-sm-8 mb-3" th:text="${seance.idSeance}"></dd>
+
+                            <dt class="col-sm-4 fw-normal text-muted">
+                                <i class="bi bi-calendar me-1"></i> Date:
+                            </dt>
+                            <dd class="col-sm-8 mb-3" th:text="${seance.dateSeance != null ? #dates.format(seance.dateSeance, 'dd/MM/yyyy') : 'N/A'}"></dd>
+
+                            <dt class="col-sm-4 fw-normal text-muted">
+                                <i class="bi bi-clock me-1"></i> Heure:
+                            </dt>
+                            <dd class="col-sm-8 mb-3">
+                                <span class="badge bg-warning text-dark" 
+                                      th:text="${seance.heureDebut + ' - ' + seance.heureFin}"></span>
+                            </dd>
+
+                            <dt class="col-sm-4 fw-normal text-muted">
+                                <i class="bi bi-book me-1"></i> Matière:
+                            </dt>
+                            <dd class="col-sm-8 mb-3">
+                                <span class="badge bg-primary" th:text="${seance.matiere}"></span>
+                            </dd>
+
+                            <dt class="col-sm-4 fw-normal text-muted">
+                                <i class="bi bi-building me-1"></i> Classe:
+                            </dt>
+                            <dd class="col-sm-8 mb-3">
+                                <span th:if="${seance.classe != null}" class="badge bg-success" 
+                                      th:text="${seance.classe.nom + ' - Niveau ' + seance.classe.niveau}"></span>
+                                <span th:if="${seance.classe == null}" class="text-muted">N/A</span>
+                            </dd>
+
+                            <dt class="col-sm-4 fw-normal text-muted">
+                                <i class="bi bi-person-badge me-1"></i> Enseignant:
+                            </dt>
+                            <dd class="col-sm-8 mb-3">
+                                <span th:if="${seance.enseignant != null}">
+                                    <strong th:text="${seance.enseignant.nom + ' ' + seance.enseignant.prenom}"></strong><br>
+                                    <small class="text-muted">
+                                        <i class="bi bi-envelope me-1"></i>
+                                        <span th:text="${seance.enseignant.email}"></span>
+                                    </small>
+                                </span>
+                                <span th:if="${seance.enseignant == null}" class="text-muted">N/A</span>
+                            </dd>
+                        </dl>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4 pt-3 border-top">
+                            <a href="/seances" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i> Retour à la liste
+                            </a>
+                            <a th:href="@{/seances/edit/{id}(id=${seance.idSeance})}" class="btn btn-warning">
+                                <i class="bi bi-pencil me-2"></i> Modifier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
